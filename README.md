@@ -6,7 +6,7 @@
 
 **A touch-screen home cockpit for Indian families.** One screen on the wall or the table shows the family's day: both states' traditional calendars, festivals and holidays, birthdays and renewals, weather, traffic, to-do, a pinned note, music and photos. It looks and feels like a modern car screen, works in the family's own language, and keeps working with no internet.
 
-Version 0.3.9 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
+Version 0.4.0 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
 Made by **Subramoniam AB (SAB)** · subramoniamag@gmail.com
 
 ![Aazhni home screen](docs/screenshots/01-home.png)
@@ -38,7 +38,7 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 
 | File in `screenshots` | What it shows |
 |---|---|
-| `01-home.png` | **Home**: today in both states' calendars (Tamil Nadu and Kerala) with ‹ › to step days, tithi, nakshatra, Rahu kalam, weather for two pincodes, traffic coloured by congestion with a moving car, upcoming birthdays and festivals, pinned note, photo slideshow, to-do, music, and the dock with the one-touch Saver |
+| `01-home.png` | **Home**: today in both states' calendars (Tamil Nadu and Kerala) with ‹ › to step days, tithi, nakshatra, Rahu kalam and Yamagandam, weather for two pincodes, traffic coloured by congestion with a moving car, upcoming birthdays and festivals, pinned note, photo slideshow, to-do, music, the Medicines pill next to Help with today's doses in Upcoming, and the dock with the one-touch Saver |
 | `02-calendar.png` | **Calendar**: a month with both states' dates in their own scripts, festivals, holidays and family events; the selected day's panchang |
 | `03-holidays.png` | **Holidays · year list**: national and both states' holidays and festivals by month, filterable by state |
 | `04-time-zones.png` | **Time zones** (setup): India map with major cities, world map zoomed to cities, home and second clocks |
@@ -47,9 +47,12 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 | `07-home-location.png` | **Home location** (setup): address search box, Use my location, the pin on the India map and what was found (state, language, calendar) |
 | `08-place-search.png` | **Place search**: suggestions while typing an address (here a route's To), Use my location, Use what I typed |
 | `09-screen-saver-settings.png` | **Settings › Screen saver**: Start now, the one-touch Saver button, Start by itself (off by default) and the wait time |
-| `10-home-tomorrow.png` | **Home, tomorrow**: the calendar tile stepped with › to tomorrow's tithi, nakshatra and Rahu kalam; Back to today |
+| `10-home-tomorrow.png` | **Home, tomorrow**: the calendar tile stepped with › to tomorrow's tithi, nakshatra, Rahu kalam and Yamagandam; Back to today |
 | `11-screen-saver.png` | **Screen saver** started from the Saver button; Exit returns to the screen it came from |
 | `12-settings-setup.png` | **Settings › Setup**: run the whole guided setup or open one step; each step shows what is saved |
+| `13-medicines.png` | **Settings › Medicines**: people, medicine times with days and food, today's doses (tap to mark Taken), the screen saver switch and the privacy note |
+| `14-add-medicine-time.png` | **New medicine time**: who, a short label, Morning / Afternoon / Night or an exact time, days, before or after food, how to remind |
+| `15-medicine-card.png` | **Medicine card on the screen saver**: Taken, Remind in 10 min, closes by itself and returns Home after 5 minutes |
 | `aazhni-logo-white.png` | Logo with tagline on white (`aazhni-mark-white.png`: house mark only) |
 
 `docs/screenshots/` also has the other screens at 1280×800: Reminders, To-do, Weather, Photos, Music, Clock, festival and birthday surprises, screen saver, Settings (features, updates, port), setup (states, time zones), Help, the 7-inch layout (1024×600) and the TV layout (1920×1080).
@@ -57,7 +60,7 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 ## Features
 
 **Calendar and festivals**
-- Traditional calendar for every state: solar months (Malayalam/Kollavarsham, Tamil, Bengali/Odia/Assamese/Punjabi) or lunar months (amanta, purnimanta), tithi, paksha, nakshatra, Rahu kalam.
+- Traditional calendar for every state: solar months (Malayalam/Kollavarsham, Tamil, Bengali/Odia/Assamese/Punjabi) or lunar months (amanta, purnimanta), tithi, paksha, nakshatra, Rahu kalam, Yamagandam (also called Yamakandam).
 - My state plus an optional second state, side by side in one calendar. Each state's line is in its own language (Tamil for Tamil Nadu, Malayalam for Kerala, Kannada, Telugu, Marathi, Gujarati, Odia, Assamese, Punjabi, Bengali, Hindi) with English beside it.
 - Menus follow my state's language with English, or with Hindi if chosen. Hindi-speaking states get Hindi with English.
 - 126 festival scenes: national days, all-India festivals, and every state's own festivals.
@@ -67,9 +70,16 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - Events: birthday, anniversary, renewal (insurance, pension life certificate), exam, appointment. Repeat once, yearly, monthly, weekly, or yearly **by birth star** (e.g. Pooyam in Chingam).
 - Reminders days ahead, an alarm at the event time, and an alert banner with a chime.
 - To-do with due dates (overdue items glow), pinned note (tap to edit, trash to delete), whiteboard for finger or stylus.
-- The Home calendar tile steps through days with ‹ › (or tap a day of the week) to see tithi, nakshatra and Rahu kalam for tomorrow or any day; Back to today returns, and it returns by itself after 2 minutes.
+- The Home calendar tile steps through days with ‹ › (or tap a day of the week) to see tithi, nakshatra, Rahu kalam and Yamagandam for tomorrow or any day; Back to today returns, and it returns by itself after 2 minutes.
 - **Holidays · year list**: every national and state holiday and festival for your states, by month, for any year (Calendar › Holidays · year list).
 - Keep only names and dates here. Never store ID, policy, card or account numbers.
+
+**Medicines**
+- **Settings › Medicines** (no extra dock button). Add people (Amma, Appa, Paati…), then medicine times for each: a short label, one or more of Early morning 6:30, Morning 8:00, Afternoon 1:30, Evening 6:00, Night 9:30 or an exact time, the days, an optional end date, before / after / with food.
+- Once any medicine time exists, a **Medicines pill** appears at the top right next to Help on every Home layout (7-inch, standard, TV) and opens the tracker; a dot means a dose is due within 30 minutes or was missed. Today's remaining doses lead Home's Upcoming list; a dose not marked Taken shows as Missed? for 3 hours.
+- Reminders: chime + banner at the time, or silent. With **Show medicine time on the screen saver** switched on (off by default), a dose can bring up the screen saver **5 minutes before** or **at the time** with a card (Taken, Remind in 10 min); the card closes and Home returns after 5 minutes. A dose marked Taken does not ring again.
+- Reminders still ring when alarms are switched off.
+- **Privacy**: to protect the family's privacy, Aazhni does not track patients or medicines. It keeps only the names shown on screen, a short label you choose and the times; no medicine names, doses, illnesses, doctors or prescriptions. "Taken" is kept for today only, with no history. Everything stays on the device and is never sent online. It is a reminder, not medical advice.
 
 **Home**
 - Weather for two **6-digit pincodes**: current conditions and 5 days. The pincode is found with OpenStreetMap Nominatim, then India Post's pincode directory, then a built-in postal-region table; the forecast comes from Open-Meteo. All free, no key needed.
@@ -78,10 +88,11 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - Two time zones with flags, picked on an **India map** (major cities as dots) or a **zoomable world map** (one dot per country; zoom in or tap a country for its cities).
 - Family symbol (Om, Cross, Crescent, Ik Onkar, or a deity photo you choose from the device) at the top left, centre or right. A photo is cropped into the same fixed round slot as the symbols, on every layout.
 - Colours per tile; default Tesla white.
+- 12-hour or 24-hour time (Settings › Date & time), used everywhere: clocks, screen saver, alarms, reminders, Rahu kalam / Yamagandam and medicine times.
 
 **Media**
 - Songs and photos you add from a USB drive, a network folder (NAS / home PC share) or a phone on the same Wi-Fi. They are copied into Aazhni and play offline.
-- Playlists, playing order, shuffle, repeat, volume, fade, quiet hours.
+- Playlists, playing order (arrows), shuffle (never the same song twice in a row), repeat, volume, fade, quiet hours. New songs always go into My songs too; **From My songs** adds existing songs to another playlist; **Delete playlist**; ✕ in My songs deletes a song from Aazhni after asking (elsewhere it only leaves that playlist). Missing or broken songs are skipped.
 - **Photos** screen: pick the photos you want, then **Play slideshow** (5, 8 or 15 seconds each).
 - Theme packs for the screen saver: e.g. Onam songs with Onam photos and a message.
 - **Screen saver in one touch**: the **Saver** button at the end of the bottom bar on every screen starts it at once (nothing is locked; Exit returns to where you were). Starting by itself is off unless you switch it on in Settings › Screen saver, with a wait of 1 minute to 1 hour, or any number of minutes.
@@ -101,6 +112,33 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - Port 8461 by default; asks for another if it is taken, and can be changed in Settings › Device & port.
 - One binary for Raspberry Pi, Jetson, Linux, Windows, macOS and Android (Termux), including Samsung Galaxy Tab tablets.
 - Data in one folder (`data/`): back it up by copying it.
+
+## Changes in 0.4.0
+
+Since 0.3.x:
+
+- **Medicine tracker**: people, medicine times, food timing, reminders, optional screen saver card 5 minutes before or at the time (closes after 5 minutes), Medicines pill on Home, today's doses in Upcoming, privacy note; no medical details kept.
+- **Yamagandam (Yamakandam)** on the Home calendar tile, the TV layout and the Calendar page, next to Rahu kalam.
+- **Screen saver**: one-touch **Saver** button in the dock; starting by itself is now off by default and its wait is configurable (Settings › Screen saver); Exit returns to the screen it came from.
+- **Setup in Settings** as the first item; run all steps or one.
+- **Calendar tile ‹ ›** to see tomorrow / yesterday (Rahu kalam, Yamagandam, events), Back to today.
+- **Traffic tile**: route coloured by congestion, moving car, ↻ refresh.
+- **Address search everywhere** (home, office, From / To) with suggestions and Use my location; the home map moves to the found place; clearer Weather & traffic check messages.
+- **Pinned note** delete; deity photo fits the symbol's fixed slot on every layout.
+- **Help**: What's new and Medicines topics; keys and Saver button.
+- **Android**: weather and places work in Termux (DNS fix).
+- Per-OS folders and zips in `build`; screenshots folder.
+
+Bugs fixed:
+
+- 12-hour setting ignored on the screen saver clock, alarms, reminders, Home's next alarm and Rahu kalam / Yamagandam (now all follow the setting).
+- Medicine and other minute checks stopped when alarms were switched off.
+- Second time zone showed the USA flag after choosing another country.
+- A to-do added on Home is saved through the same path as the To-do screen.
+- Settings saved on one screen could be overwritten by Home (deity symbol).
+- Reminder lead days crashed when stored as a single number.
+- Music: a song missing from My songs stopped the playlist; broken files are now skipped; shuffle could repeat a song; the screen said "drag" though reordering is by arrows; uploads went only to the open playlist; no way to add existing songs to a playlist or delete one.
+- Layout: holes when tiles are switched off (7-inch, TV calendar), clipped Help pills, calendar cells and About table; day arrows overlapping text.
 
 ## Works offline
 
@@ -136,26 +174,26 @@ Each release has one folder per operating system, and one zip per folder for han
 
 | Folder (zip) | For | Binaries inside | Start with |
 |---|---|---|---|
-| `windows/` (`aazhni-0.3.9-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
-| `macos/` (`aazhni-0.3.9-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
-| `linux/` (`aazhni-0.3.9-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
-| `raspberry-pi/` (`aazhni-0.3.9-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
-| `android/` (`aazhni-0.3.9-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
+| `windows/` (`aazhni-0.4.0-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
+| `macos/` (`aazhni-0.4.0-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
+| `linux/` (`aazhni-0.4.0-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
+| `raspberry-pi/` (`aazhni-0.4.0-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
+| `android/` (`aazhni-0.4.0-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
 | `update-tools/` | Whoever runs an update server | none (`make-update.sh`, `manifest.sample.json`) | [UPDATE.md](UPDATE.md) |
 
 ```
 build/
 ├── screenshots/                   12 screenshots + logo on white, for sharing
-├── aazhni-0.3.9/                  full release, all OS folders
+├── aazhni-0.4.0/                  full release, all OS folders
 │   ├── windows/  macos/  linux/  raspberry-pi/  android/  update-tools/
 │   └── README.md  INSTALL.md  INSTALL-TABLET.md  UPDATE.md  docs/
-├── aazhni-0.3.9-windows.zip       = windows/       (only this goes to a Windows user)
-├── aazhni-0.3.9-macos.zip         = macos/
-├── aazhni-0.3.9-linux.zip         = linux/
-├── aazhni-0.3.9-raspberry-pi.zip  = raspberry-pi/
-├── aazhni-0.3.9-android.zip       = android/
-├── aazhni-0.3.9.zip               full release in one zip
-└── aazhni-src-0.3.9.zip           source code, for development
+├── aazhni-0.4.0-windows.zip       = windows/       (only this goes to a Windows user)
+├── aazhni-0.4.0-macos.zip         = macos/
+├── aazhni-0.4.0-linux.zip         = linux/
+├── aazhni-0.4.0-raspberry-pi.zip  = raspberry-pi/
+├── aazhni-0.4.0-android.zip       = android/
+├── aazhni-0.4.0.zip               full release in one zip
+└── aazhni-src-0.4.0.zip           source code, for development
 ```
 
 Each OS folder has a `README.txt` with the start steps. The start scripts live in `scripts/` and expect the binary one folder up, so keep the folder as it is. The Raspberry Pi binaries are the same files as the ARM ones in `linux/`; the Pi folder adds the kiosk and card-image scripts. Full steps for every device: [INSTALL.md](INSTALL.md).
@@ -184,22 +222,6 @@ Each OS folder has a `README.txt` with the start steps. The start scripts live i
 | Photon (address suggestions while typing, OpenStreetMap data) | https://photon.komoot.io/ |
 | India Post pincode API (pincode lookup) | https://api.postalpincode.in/ |
 | Go (only to build from source) | https://go.dev/dl/ |
-
-## How it is built
-
-```
-  browser (touch screen, TV, phone)
-        │  HTTP on localhost:8461 (Settings › Device & port)
-        ▼
-  aazhni (one Go binary, UI embedded)
-   ├─ api        screens, JSON endpoints
-   ├─ store      data/db/*.json (atomic writes)
-   ├─ media      data/media/songs|photos, USB/network import
-   ├─ panchang   sun/moon positions → tithi, nakshatra, months
-   ├─ festival   catalog + rules → dates for any year, holidays
-   ├─ connect    weather (pincode → Nominatim / India Post → Open-Meteo), traffic (Google Routes)
-   └─ update     manifest.json → packs + new binary (online only)
-```
 
 ## Known gaps
 
