@@ -1,0 +1,14 @@
+{
+  "version": "2027.1",
+  "year": 2027,
+  "holidays": [
+    { "state": "KL", "date": "2027-01-02", "name": "Mannam Jayanthi" },
+    { "state": "KL", "date": "2027-04-15", "name": "Vishu" },
+    { "state": "KL", "date": "2027-09-12", "name": "Thiruvonam" }
+  ],
+  "festivals": [
+    { "id": "kl_onam", "group": "KL", "name": "Thiruvonam", "label": "12 Sep", "md": "09-12", "mood": "celebrate",
+      "local": "ഓണാശംസകൾ", "greeting": "Happy Onam", "sub": "Pookalam, sadhya and Maveli’s visit",
+      "rule": "nak 4 21", "dates": { "2026": "08-26", "2027": "09-12" } }
+  ]
+}

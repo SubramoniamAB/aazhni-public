@@ -1,0 +1,14 @@
+{
+  "version": "0.2.1",
+  "notes": "2027 state holiday lists; bug fixes",
+  "packs": [
+    { "name": "holidays-2027.json", "version": "2027.1", "url": "packs/holidays-2027.json", "sha256": "<sha256 of the file, required>" }
+  ],
+  "binaries": {
+    "linux-arm64":   { "name": "aazhni-linux-arm64",   "version": "0.2.1", "url": "bin/aazhni-linux-arm64",   "sha256": "<sha256>" },
+    "linux-arm":     { "name": "aazhni-linux-armv7",   "version": "0.2.1", "url": "bin/aazhni-linux-armv7",   "sha256": "<sha256>" },
+    "linux-amd64":   { "name": "aazhni-linux-amd64",   "version": "0.2.1", "url": "bin/aazhni-linux-amd64",   "sha256": "<sha256>" },
+    "windows-amd64": { "name": "aazhni-windows-amd64.exe", "version": "0.2.1", "url": "bin/aazhni-windows-amd64.exe", "sha256": "<sha256>" },
+    "android-arm64": { "name": "aazhni-android-arm64", "version": "0.2.1", "url": "bin/aazhni-android-arm64", "sha256": "<sha256>" }
+  }
+}
