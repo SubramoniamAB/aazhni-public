@@ -1,4 +1,4 @@
-Aazhni 0.4.0 · Windows 10/11 (64-bit)
+Aazhni 0.5.3 · Windows 10/11 (64-bit)
 
 Double-click scripts\start-windows.bat. Data is kept in the data folder beside the program.
 

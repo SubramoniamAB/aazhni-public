@@ -6,7 +6,7 @@
 
 **A touch-screen home cockpit for Indian families.** One screen on the wall or the table shows the family's day: both states' traditional calendars, festivals and holidays, birthdays and renewals, weather, traffic, to-do, a pinned note, music and photos. It looks and feels like a modern car screen, works in the family's own language, and keeps working with no internet.
 
-Version 0.4.0 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
+Version 0.5.3 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
 Made by **Subramoniam AB (SAB)** · subramoniamag@gmail.com
 
 ![Aazhni home screen](docs/screenshots/01-home.png)
@@ -38,7 +38,7 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 
 | File in `screenshots` | What it shows |
 |---|---|
-| `01-home.png` | **Home**: today in both states' calendars (Tamil Nadu and Kerala) with ‹ › to step days, tithi, nakshatra, Rahu kalam and Yamagandam, weather for two pincodes, traffic coloured by congestion with a moving car, upcoming birthdays and festivals, pinned note, photo slideshow, to-do, music, the Medicines pill next to Help with today's doses in Upcoming, and the dock with the one-touch Saver |
+| `01-home.png` | **Home** (with the trip pill and trip rows in Upcoming): today in both states' calendars (Tamil Nadu and Kerala) with ‹ › to step days, tithi, nakshatra, Rahu kalam and Yamagandam, weather for two pincodes, traffic coloured by congestion with a moving car, upcoming birthdays and festivals, pinned note, photo slideshow, to-do, music, the Medicines pill next to Help with today's doses in Upcoming, and the dock with the one-touch Saver |
 | `02-calendar.png` | **Calendar**: a month with both states' dates in their own scripts, festivals, holidays and family events; the selected day's panchang |
 | `03-holidays.png` | **Holidays · year list**: national and both states' holidays and festivals by month, filterable by state |
 | `04-time-zones.png` | **Time zones** (setup): India map with major cities, world map zoomed to cities, home and second clocks |
@@ -53,6 +53,13 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 | `13-medicines.png` | **Settings › Medicines**: people, medicine times with days and food, today's doses (tap to mark Taken), the screen saver switch and the privacy note |
 | `14-add-medicine-time.png` | **New medicine time**: who, a short label, Morning / Afternoon / Night or an exact time, days, before or after food, how to remind |
 | `15-medicine-card.png` | **Medicine card on the screen saver**: Taken, Remind in 10 min, closes by itself and returns Home after 5 minutes |
+| `16-medicine-card-tamil.png` | **Medicine card in Tamil**: heading, food and Taken in the state language beside English |
+| `17-trips.png` | **Trips**: coming up with countdown, Daily routes, Car care, and the trip page (drive time, Rahu kalam, weather, stays, stops, packing, on the way) |
+| `18-trip-wizard.png` | **Plan a trip**: step 2 of 7 with Back and Next |
+| `19-car-care.png` | **Car care**: odometer (estimated between readings) and items due by date or kilometres |
+| `20-rear-seat.png` | **Rear seat mode**: Photos, Draw and Trip songs, planned arrival, next medicine; hold 2 seconds to exit |
+| `21-packing-lists.png` | **Packing lists**: nine ready lists, saved own lists (here Foreign trip) and Other (name it) |
+| `22-two-surprises.png` | **Two surprises on one day**: the Next surprise (2 of 2) button in English and the state language, and a dot per surprise |
 | `aazhni-logo-white.png` | Logo with tagline on white (`aazhni-mark-white.png`: house mark only) |
 
 `docs/screenshots/` also has the other screens at 1280×800: Reminders, To-do, Weather, Photos, Music, Clock, festival and birthday surprises, screen saver, Settings (features, updates, port), setup (states, time zones), Help, the 7-inch layout (1024×600) and the TV layout (1920×1080).
@@ -63,6 +70,7 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - Traditional calendar for every state: solar months (Malayalam/Kollavarsham, Tamil, Bengali/Odia/Assamese/Punjabi) or lunar months (amanta, purnimanta), tithi, paksha, nakshatra, Rahu kalam, Yamagandam (also called Yamakandam).
 - My state plus an optional second state, side by side in one calendar. Each state's line is in its own language (Tamil for Tamil Nadu, Malayalam for Kerala, Kannada, Telugu, Marathi, Gujarati, Odia, Assamese, Punjabi, Bengali, Hindi) with English beside it.
 - Menus follow my state's language with English, or with Hindi if chosen. Hindi-speaking states get Hindi with English.
+- Several surprises on one day: the home state's own first, other chosen states next, national and all-India last. A 🎉 button on Home (beside Medicines) shows all day and replays them; Next surprise (2 of 3) and dots move between scenes.
 - 126 festival scenes: national days, all-India festivals, and every state's own festivals.
 - Official holiday lists for 2026 (347 rows). 2027 dates are checked against the Government of India 2027 list (DoPT, July 2026) and published Kerala dates. Later years are computed by rule (tithi, nakshatra, solar month, Easter, Hijri) until the state publishes its list, which then arrives as an update.
 
@@ -79,6 +87,8 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - Once any medicine time exists, a **Medicines pill** appears at the top right next to Help on every Home layout (7-inch, standard, TV) and opens the tracker; a dot means a dose is due within 30 minutes or was missed. Today's remaining doses lead Home's Upcoming list; a dose not marked Taken shows as Missed? for 3 hours.
 - Reminders: chime + banner at the time, or silent. With **Show medicine time on the screen saver** switched on (off by default), a dose can bring up the screen saver **5 minutes before** or **at the time** with a card (Taken, Remind in 10 min); the card closes and Home returns after 5 minutes. A dose marked Taken does not ring again.
 - Reminders still ring when alarms are switched off.
+- In the family's language: every medicine word is shown in the state language beside English (Malayalam, Tamil, Hindi, Kannada, Telugu, Marathi, Gujarati, Bengali, Punjabi, Odia and Assamese; others show English): the Medicines page, every day / Mon–Fri / day names, times of day, before / after / with food, reminder choices, the add / edit forms, Taken, and the whole screen saver card (heading, time and minutes left, food, Taken, Remind in 10 min, Home comes back).
+- The person and label also appear in the family's script on the card and the Medicines list (e.g. பாட்டி · தினசரி மாத்திரை). Quick names (Amma, Appa, Achan, Paati, Thatha, Ammachi, Me) and common labels (Daily tablet, Morning tablet, Night tablet, After lunch, Eye drops) are written automatically; others are typed in the optional "Name in …" / "Label in …" boxes.
 - **Privacy**: to protect the family's privacy, Aazhni does not track patients or medicines. It keeps only the names shown on screen, a short label you choose and the times; no medicine names, doses, illnesses, doctors or prescriptions. "Taken" is kept for today only, with no history. Everything stays on the device and is never sent online. It is a reminder, not medical advice.
 
 **Home**
@@ -100,18 +110,62 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 **Finding places**
 - Every address (home, office, route From / To) is a search box: type a few letters of the area, street, landmark or a pincode and pick from the suggestions (India only, nearest to home first). **Use my location** takes the tablet's GPS. Home and saved places are one tap. Offline, it offers towns from Aazhni's own list.
 
+**Trip planner**
+- **Trips** sits in the dock in place of Traffic (Daily routes, the same drive times and map, is inside Trips; switching Trips off in Features brings Traffic back). Plan a trip in seven steps with Back / Next: where and when, who is going, stays, route and stops, packing, car and music, check and save. A pencil on any card edits just that step; Copy trip reuses a past trip with new dates.
+- The trip page shows drive time and distance (Google Maps, your key) with Open in Google Maps, Rahu kalam and Yamagandam on the leave day (a note, never a block), a rain warning for trip days, stays, stops, a packing list to tick, and on the way: medicines of the people going with Taken, the trip playlist and car care that is due.
+- **Packing lists**: nine ready lists with items in the state language beside English — Hill station, Beach, Temple visit, Family visit, Day trip, Wedding / function (formal wear, jewellery box, gifts, iron…), Long train or bus journey (blanket, food, tickets printout…), Travelling with a baby (diapers, baby food, wipes, extra clothes…), Pilgrimage (irumudi / traditional dress, offerings, cash, bag for slippers…). **Other (name it)** makes your own list (e.g. Foreign trip, Official trip), saved by name for later trips. Untick or add items freely; ID documents are a tick item only, never numbers.
+- Reminders as banners with a chime and in Upcoming: 7 days before (stays or packing open), 2 days before (car check, rain, car care), the evening before, one hour before leaving, check-in day and the coming-back day. Home shows a "Munnar in 3 days" pill when a trip is within 14 days.
+- **Car care**: service, insurance renewal, PUC, tyre pressure, tyre change, battery, other; due by date, by kilometres or whichever comes first, with kilometres estimated from the odometer readings you type in.
+- **Rear seat mode**: full-screen Photos, Draw and Trip songs for children, planned arrival and the next medicine; hold 2 seconds to leave.
+- Trip words are shown in 11 state languages beside English. Only names, places, dates, times and kilometres are kept, on the device: never ID, passport, licence, registration, policy or card numbers.
+
 **Moving around**
 - **Settings › Setup** (first item) runs the guided first-day setup again, whole or one step at a time; each step shows what is saved now.
 - Keyboard or TV remote: **Esc / Back** goes Home from any screen (or closes a form, or leaves the screen saver); **M / Menu** starts the screen saver.
-- The same dock on every screen: Home, Calendar, Reminders, To-do, Clock, Weather, Traffic, Photos, Music, Settings. Buttons for switched-off features drop out. Tile titles on Home (Today ›, Weather ›…) open their screens.
+- The same dock on every screen: Home, Calendar, Reminders, To-do, Clock, Weather, Trips, Photos, Music, Settings (Traffic when Trips is off). Buttons for switched-off features drop out. Tile titles on Home (Today ›, Weather ›…) open their screens.
 
 **Running it**
 - Offline mode: no network use at all.
-- Features on / off: 15 switches.
+- Features on / off: 16 switches.
 - 26 Indian languages offered; labels translated for 19 of them.
 - Port 8461 by default; asks for another if it is taken, and can be changed in Settings › Device & port.
 - One binary for Raspberry Pi, Jetson, Linux, Windows, macOS and Android (Termux), including Samsung Galaxy Tab tablets.
 - Data in one folder (`data/`): back it up by copying it.
+
+## Changes in 0.5.3
+
+- Home: double-click or double-tap (two taps within 400 ms) the Traffic tile opens the Traffic screen, the quick way in now that Trips has the dock slot. A single tap and the tile's refresh button work as before. Compact 7-inch has a traffic chip, not a tile, so no change there.
+
+## Changes in 0.5.2
+
+- Festivals and holidays on the same day are ordered: the home state's own first, then the other chosen states, then national and all-India. The 6 AM surprise shows the first.
+- Surprise screen: when there is more than one surprise today (festivals, holidays, birthdays, anniversaries), a Next surprise (2 of 3) button and a dot per surprise move between their scenes. Exit is unchanged.
+- Home: a 🎉 button beside Medicines (all three layouts) shows while today has a surprise, even after it has played, and opens them all. It goes away after midnight. Follows the Festival surprises and Birthday switches.
+- Button label in 11 state languages beside English.
+
+## Changes in 0.5.1
+
+- Packing lists: four more ready lists (Wedding / function, Long train or bus journey, Travelling with a baby, Pilgrimage) and Other (name it) for your own named lists, kept for the next trip; all in the state language beside English.
+
+## Changes in 0.5.0
+
+- **Trip planner**: new Trips screen in the dock in place of Traffic (Daily routes moved inside it), a seven-step wizard, trip page with drive time, Rahu kalam and rain notes, stays, stops, packing and medicines on the way, Copy trip, reminders, Home pill and Upcoming rows, **car care** and a **rear seat mode**. New Trips feature switch.
+- Trip and car-care words in 11 state languages beside English; the Medicines page notes, empty-page hints, the screen saver switch, Missed? / Taken? and the Home Medicines pill title are now in the state language too.
+- Photos can play a slideshow of all photos straight away (used by the rear seat mode); the whiteboard Back button returns to where it was opened from.
+
+## Changes in 0.4.3
+
+- Medicine card and list show the person and label in the state language too (built-in for quick names and common labels; optional typed spelling for others).
+
+## Changes in 0.4.2
+
+- Medicines fully in the state language beside English (11 languages): day words (every day, Mon–Fri, day names), reminder choices, form labels, buttons, and every line of the screen saver card (time and minutes left, food, Remind in 10 min, Home comes back).
+- Trip planner: designed (mock-ups in `build\mockups\trip-*.png`), not built.
+
+## Changes in 0.4.1
+
+- Medicines in the family's language: the Medicines page, the add / edit form (times of day, food), the screen saver card (heading, Taken, food), Settings and Help menus. Before, Tamil and other languages showed English only, and Malayalam only in the menu.
+- Car edition proposal (replaced in 0.4.2 by the trip planner design).
 
 ## Changes in 0.4.0
 
@@ -122,7 +176,7 @@ Since 0.3.x:
 - **Screen saver**: one-touch **Saver** button in the dock; starting by itself is now off by default and its wait is configurable (Settings › Screen saver); Exit returns to the screen it came from.
 - **Setup in Settings** as the first item; run all steps or one.
 - **Calendar tile ‹ ›** to see tomorrow / yesterday (Rahu kalam, Yamagandam, events), Back to today.
-- **Traffic tile**: route coloured by congestion, moving car, ↻ refresh.
+- **Traffic tile**: route coloured by congestion, moving car, ↻ refresh; double-click or double-tap opens the Traffic screen.
 - **Address search everywhere** (home, office, From / To) with suggestions and Use my location; the home map moves to the found place; clearer Weather & traffic check messages.
 - **Pinned note** delete; deity photo fits the symbol's fixed slot on every layout.
 - **Help**: What's new and Medicines topics; keys and Saver button.
@@ -174,26 +228,26 @@ Each release has one folder per operating system, and one zip per folder for han
 
 | Folder (zip) | For | Binaries inside | Start with |
 |---|---|---|---|
-| `windows/` (`aazhni-0.4.0-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
-| `macos/` (`aazhni-0.4.0-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
-| `linux/` (`aazhni-0.4.0-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
-| `raspberry-pi/` (`aazhni-0.4.0-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
-| `android/` (`aazhni-0.4.0-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
+| `windows/` (`aazhni-0.5.3-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
+| `macos/` (`aazhni-0.5.3-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
+| `linux/` (`aazhni-0.5.3-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
+| `raspberry-pi/` (`aazhni-0.5.3-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
+| `android/` (`aazhni-0.5.3-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
 | `update-tools/` | Whoever runs an update server | none (`make-update.sh`, `manifest.sample.json`) | [UPDATE.md](UPDATE.md) |
 
 ```
 build/
-├── screenshots/                   12 screenshots + logo on white, for sharing
-├── aazhni-0.4.0/                  full release, all OS folders
+├── screenshots/                   20 screenshots + logo on white, for sharing
+├── aazhni-0.5.3/                  full release, all OS folders
 │   ├── windows/  macos/  linux/  raspberry-pi/  android/  update-tools/
 │   └── README.md  INSTALL.md  INSTALL-TABLET.md  UPDATE.md  docs/
-├── aazhni-0.4.0-windows.zip       = windows/       (only this goes to a Windows user)
-├── aazhni-0.4.0-macos.zip         = macos/
-├── aazhni-0.4.0-linux.zip         = linux/
-├── aazhni-0.4.0-raspberry-pi.zip  = raspberry-pi/
-├── aazhni-0.4.0-android.zip       = android/
-├── aazhni-0.4.0.zip               full release in one zip
-└── aazhni-src-0.4.0.zip           source code, for development
+├── aazhni-0.5.3-windows.zip       = windows/       (only this goes to a Windows user)
+├── aazhni-0.5.3-macos.zip         = macos/
+├── aazhni-0.5.3-linux.zip         = linux/
+├── aazhni-0.5.3-raspberry-pi.zip  = raspberry-pi/
+├── aazhni-0.5.3-android.zip       = android/
+├── aazhni-0.5.3.zip               full release in one zip
+└── aazhni-src-0.5.3.zip           source code, for development
 ```
 
 Each OS folder has a `README.txt` with the start steps. The start scripts live in `scripts/` and expect the binary one folder up, so keep the folder as it is. The Raspberry Pi binaries are the same files as the ARM ones in `linux/`; the Pi folder adds the kiosk and card-image scripts. Full steps for every device: [INSTALL.md](INSTALL.md).
