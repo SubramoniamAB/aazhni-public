@@ -6,7 +6,7 @@
 
 **A touch-screen home cockpit for Indian families.** One screen on the wall or the table shows the family's day: both states' traditional calendars, festivals and holidays, birthdays and renewals, weather, traffic, to-do, a pinned note, music and photos. It looks and feels like a modern car screen, works in the family's own language, and keeps working with no internet.
 
-Version 0.5.3 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
+Version 0.5.4 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
 Made by **Subramoniam AB (SAB)** · subramoniamag@gmail.com
 
 ![Aazhni home screen](docs/screenshots/01-home.png)
@@ -132,6 +132,10 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - One binary for Raspberry Pi, Jetson, Linux, Windows, macOS and Android (Termux), including Samsung Galaxy Tab tablets.
 - Data in one folder (`data/`): back it up by copying it.
 
+## Changes in 0.5.4
+
+- Surprises: national and all-India festivals now use the home state's language (Malayalam or Tamil), not the second state's; a state's own festival keeps its state's language.
+
 ## Changes in 0.5.3
 
 - Home: double-click or double-tap (two taps within 400 ms) the Traffic tile opens the Traffic screen, the quick way in now that Trips has the dock slot. A single tap and the tile's refresh button work as before. Compact 7-inch has a traffic chip, not a tile, so no change there.
@@ -228,26 +232,26 @@ Each release has one folder per operating system, and one zip per folder for han
 
 | Folder (zip) | For | Binaries inside | Start with |
 |---|---|---|---|
-| `windows/` (`aazhni-0.5.3-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
-| `macos/` (`aazhni-0.5.3-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
-| `linux/` (`aazhni-0.5.3-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
-| `raspberry-pi/` (`aazhni-0.5.3-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
-| `android/` (`aazhni-0.5.3-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
+| `windows/` (`aazhni-0.5.4-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
+| `macos/` (`aazhni-0.5.4-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
+| `linux/` (`aazhni-0.5.4-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
+| `raspberry-pi/` (`aazhni-0.5.4-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
+| `android/` (`aazhni-0.5.4-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
 | `update-tools/` | Whoever runs an update server | none (`make-update.sh`, `manifest.sample.json`) | [UPDATE.md](UPDATE.md) |
 
 ```
 build/
 ├── screenshots/                   20 screenshots + logo on white, for sharing
-├── aazhni-0.5.3/                  full release, all OS folders
+├── aazhni-0.5.4/                  full release, all OS folders
 │   ├── windows/  macos/  linux/  raspberry-pi/  android/  update-tools/
 │   └── README.md  INSTALL.md  INSTALL-TABLET.md  UPDATE.md  docs/
-├── aazhni-0.5.3-windows.zip       = windows/       (only this goes to a Windows user)
-├── aazhni-0.5.3-macos.zip         = macos/
-├── aazhni-0.5.3-linux.zip         = linux/
-├── aazhni-0.5.3-raspberry-pi.zip  = raspberry-pi/
-├── aazhni-0.5.3-android.zip       = android/
-├── aazhni-0.5.3.zip               full release in one zip
-└── aazhni-src-0.5.3.zip           source code, for development
+├── aazhni-0.5.4-windows.zip       = windows/       (only this goes to a Windows user)
+├── aazhni-0.5.4-macos.zip         = macos/
+├── aazhni-0.5.4-linux.zip         = linux/
+├── aazhni-0.5.4-raspberry-pi.zip  = raspberry-pi/
+├── aazhni-0.5.4-android.zip       = android/
+├── aazhni-0.5.4.zip               full release in one zip
+└── aazhni-src-0.5.4.zip           source code, for development
 ```
 
 Each OS folder has a `README.txt` with the start steps. The start scripts live in `scripts/` and expect the binary one folder up, so keep the folder as it is. The Raspberry Pi binaries are the same files as the ARM ones in `linux/`; the Pi folder adds the kiosk and card-image scripts. Full steps for every device: [INSTALL.md](INSTALL.md).
@@ -276,6 +280,77 @@ Each OS folder has a `README.txt` with the start steps. The start scripts live i
 | Photon (address suggestions while typing, OpenStreetMap data) | https://photon.komoot.io/ |
 | India Post pincode API (pincode lookup) | https://api.postalpincode.in/ |
 | Go (only to build from source) | https://go.dev/dl/ |
+
+## How it is built
+
+```
+  browser (touch screen, TV, phone)
+        │  HTTP on localhost:8461 (Settings › Device & port)
+        ▼
+  aazhni (one Go binary, UI embedded)
+   ├─ api        screens, JSON endpoints
+   ├─ store      data/db/*.json (atomic writes)
+   ├─ media      data/media/songs|photos, USB/network import
+   ├─ panchang   sun/moon positions → tithi, nakshatra, months
+   ├─ festival   catalog + rules → dates for any year, holidays
+   ├─ connect    weather (pincode → Nominatim / India Post → Open-Meteo), traffic (Google Routes)
+   └─ update     manifest.json → packs + new binary (online only)
+```
+
+## Build from source (development)
+
+Everything needed is in `aazhni-src-<version>.zip`. Aazhni uses only Go's standard library: there are no packages to download.
+
+### Prerequisites
+
+| Need | Version | Why | Link |
+|---|---|---|---|
+| **Go** | 1.22 or newer (built with 1.24) | Compile, run and test | https://go.dev/dl/ |
+| A shell for the scripts | `sh` / `bash` | `scripts/build.sh`, `make-update.sh` | Built into macOS and Linux; on Windows use Git Bash (https://git-scm.com/downloads) or WSL |
+| Python 3 (optional) | 3.8+ | Only to rebuild the festival / holiday catalog (`tools/`) | https://www.python.org/downloads/ |
+| Chrome, Edge or Chromium | any recent | To see and test the screens | https://www.google.com/chrome/ |
+| `zip` (optional) | any | Packing a release | Built into macOS/Linux; Windows: right-click › Compress |
+
+### Install Go
+
+**Windows 10/11**
+1. Download the Windows installer (`go<version>.windows-amd64.msi`) from https://go.dev/dl/ and run it. Or, in a terminal: `winget install GoLang.Go`.
+2. Close and reopen the terminal, then check: `go version`.
+
+**macOS**
+1. Download the macOS installer (`.pkg`; arm64 for Apple silicon, amd64 for Intel) from https://go.dev/dl/ and run it. Or with Homebrew: `brew install go`.
+2. Open a new Terminal and check: `go version`.
+
+**Ubuntu / Debian / Raspberry Pi OS**
+
+The distribution's `golang-go` package is often too old (Ubuntu 22.04 ships Go 1.18). Use the official download:
+
+```sh
+# Pick the file for your CPU from https://go.dev/dl/:
+#   linux-amd64 (PCs), linux-arm64 (Pi 3/4/5 64-bit), linux-armv6l (32-bit Pi OS)
+curl -LO https://go.dev/dl/go1.24.0.linux-amd64.tar.gz      # use the latest version shown on go.dev/dl
+sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.24.0.linux-amd64.tar.gz
+echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.profile && . ~/.profile
+go version
+```
+
+Or on Ubuntu: `sudo snap install go --classic`.
+
+### Work on Aazhni
+
+```sh
+unzip aazhni-src-0.5.4.zip -d aazhni-src && cd aazhni-src
+go test ./...                       # calendar, festival dates, port, update tests
+go run . -web web -open window      # UI served from disk: edit web/ and reload the browser
+sh scripts/build.sh                 # dist/aazhni-<version>/<os>/ folders + dist/aazhni-<version>-<os>.zip
+```
+
+- `-web web` reads the screens from the `web/` folder, so HTML/JS changes show on reload. Without it the built-in copy is used.
+- Data for development goes in `./data` (delete it to see the setup wizard again).
+- Version number: `Version` in `main.go`; the build script takes `VERSION=0.5.4 sh scripts/build.sh`.
+- Festival and holiday data: edit `tools/festival_data.py`, `tools/festival_rules.py` or `tools/holidays_2026.txt`, then run `python3 tools/build_catalog.py` and `go test ./internal/festival/`.
+- Making an update for devices: see [UPDATE.md](UPDATE.md) (`scripts/make-update.sh`; in a release it is in `update-tools/`).
+- Code name: the Go module is `jiggie`; the product and binaries are Aazhni.
 
 ## Known gaps
 
