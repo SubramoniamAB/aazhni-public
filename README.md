@@ -6,7 +6,7 @@
 
 **A touch-screen home cockpit for Indian families.** One screen on the wall or the table shows the family's day: both states' traditional calendars, festivals and holidays, birthdays and renewals, weather, traffic, to-do, a pinned note, music and photos. It looks and feels like a modern car screen, works in the family's own language, and keeps working with no internet.
 
-Version 1.0.0 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
+Version 1.0.1 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
 Made by **Subramoniam AB (SAB)** · subramoniamag@gmail.com
 
 ![Aazhni home screen](docs/screenshots/01-home.png)
@@ -149,6 +149,11 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - One binary for Raspberry Pi, Jetson, Linux, Windows, macOS and Android (Termux), including Samsung Galaxy Tab tablets.
 - Data in one folder (`data/`): back it up by copying it.
 
+## Changes in 1.0.1
+
+- Ticker at the bottom now spans the full width above the music player and menu bar.
+- Settings › Gold, silver & currency ticker shows the state-language word in the menu.
+
 ## Changes in 1.0.0
 
 - **Gold, silver and currency ticker**: a scrolling LED strip on Home (English only) with gold 24K / 22K, silver and chosen currencies in rupees, with the change since the last reading. Bottom (above the bottom bar) or top; units, currencies and speed in Settings › Gold, silver & currency ticker. Needs internet (api.gold-api.com, open.er-api.com); offline it keeps the last rates marked NOT LATEST.
@@ -260,26 +265,26 @@ Each release has one folder per operating system, and one zip per folder for han
 
 | Folder (zip) | For | Binaries inside | Start with |
 |---|---|---|---|
-| `windows/` (`aazhni-1.0.0-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
-| `macos/` (`aazhni-1.0.0-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
-| `linux/` (`aazhni-1.0.0-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
-| `raspberry-pi/` (`aazhni-1.0.0-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
-| `android/` (`aazhni-1.0.0-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
+| `windows/` (`aazhni-1.0.1-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
+| `macos/` (`aazhni-1.0.1-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
+| `linux/` (`aazhni-1.0.1-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
+| `raspberry-pi/` (`aazhni-1.0.1-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
+| `android/` (`aazhni-1.0.1-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
 | `update-tools/` | Whoever runs an update server | none (`make-update.sh`, `manifest.sample.json`) | [UPDATE.md](UPDATE.md) |
 
 ```
 build/
 ├── screenshots/                   25 screenshots + logo on white, for sharing
-├── aazhni-1.0.0/                  full release, all OS folders
+├── aazhni-1.0.1/                  full release, all OS folders
 │   ├── windows/  macos/  linux/  raspberry-pi/  android/  update-tools/
 │   └── README.md  INSTALL.md  INSTALL-TABLET.md  UPDATE.md  docs/
-├── aazhni-1.0.0-windows.zip       = windows/       (only this goes to a Windows user)
-├── aazhni-1.0.0-macos.zip         = macos/
-├── aazhni-1.0.0-linux.zip         = linux/
-├── aazhni-1.0.0-raspberry-pi.zip  = raspberry-pi/
-├── aazhni-1.0.0-android.zip       = android/
-├── aazhni-1.0.0.zip               full release in one zip
-└── aazhni-src-1.0.0.zip           source code, for development
+├── aazhni-1.0.1-windows.zip       = windows/       (only this goes to a Windows user)
+├── aazhni-1.0.1-macos.zip         = macos/
+├── aazhni-1.0.1-linux.zip         = linux/
+├── aazhni-1.0.1-raspberry-pi.zip  = raspberry-pi/
+├── aazhni-1.0.1-android.zip       = android/
+├── aazhni-1.0.1.zip               full release in one zip
+└── aazhni-src-1.0.1.zip           source code, for development
 ```
 
 Each OS folder has a `README.txt` with the start steps. The start scripts live in `scripts/` and expect the binary one folder up, so keep the folder as it is. The Raspberry Pi binaries are the same files as the ARM ones in `linux/`; the Pi folder adds the kiosk and card-image scripts. Full steps for every device: [INSTALL.md](INSTALL.md).
@@ -367,7 +372,7 @@ Or on Ubuntu: `sudo snap install go --classic`.
 ### Work on Aazhni
 
 ```sh
-unzip aazhni-src-1.0.0.zip -d aazhni-src && cd aazhni-src
+unzip aazhni-src-1.0.1.zip -d aazhni-src && cd aazhni-src
 go test ./...                       # calendar, festival dates, port, update tests
 go run . -web web -open window      # UI served from disk: edit web/ and reload the browser
 sh scripts/build.sh                 # dist/aazhni-<version>/<os>/ folders + dist/aazhni-<version>-<os>.zip
@@ -375,7 +380,7 @@ sh scripts/build.sh                 # dist/aazhni-<version>/<os>/ folders + dist
 
 - `-web web` reads the screens from the `web/` folder, so HTML/JS changes show on reload. Without it the built-in copy is used.
 - Data for development goes in `./data` (delete it to see the setup wizard again).
-- Version number: `Version` in `main.go`; the build script takes `VERSION=1.0.0 sh scripts/build.sh`.
+- Version number: `Version` in `main.go`; the build script takes `VERSION=1.0.1 sh scripts/build.sh`.
 - Festival and holiday data: edit `tools/festival_data.py`, `tools/festival_rules.py` or `tools/holidays_2026.txt`, then run `python3 tools/build_catalog.py` and `go test ./internal/festival/`.
 - Making an update for devices: see [UPDATE.md](UPDATE.md) (`scripts/make-update.sh`; in a release it is in `update-tools/`).
 - Code name: the Go module is `jiggie`; the product and binaries are Aazhni.
