@@ -7,4 +7,11 @@ BIN=aazhni-darwin-arm64
 [ "$(uname -m)" = "x86_64" ] && BIN=aazhni-darwin-amd64
 chmod +x "$BIN"
 xattr -d com.apple.quarantine "$BIN" 2>/dev/null
-exec ./"$BIN" -data data -open kiosk
+# The screen opens as saved in Settings (Startup & display).
+# --kiosk or --window overrides it for this run.
+MODE=
+case "$1" in
+  --kiosk) MODE="-open kiosk" ;;
+  --window) MODE="-open window" ;;
+esac
+exec ./"$BIN" -data data $MODE

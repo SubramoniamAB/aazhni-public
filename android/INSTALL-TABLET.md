@@ -74,7 +74,7 @@ termux-setup-storage             # tap Allow; creates ~/storage/downloads
 
 ### Step 3: copy Aazhni to the tablet
 
-From the `android` folder of the release (or `aazhni-1.0.1-android.zip`), you need two files:
+From the `android` folder of the release (or `aazhni-1.0.2-android.zip`), you need two files:
 
 - `aazhni-android-arm64`
 - `scripts/start-android.sh`
@@ -101,6 +101,7 @@ cd ~/aazhni && sh scripts/start-android.sh
 ```
 
 - Aazhni starts on port **8461** and opens the browser at `http://localhost:8461`. The setup wizard appears on first run. For the home address, tap the address box and type a few letters of your area or the pincode, then pick the suggestion, or tap **Use my location** (allow Location for Chrome when asked).
+- Android always opens in a normal browser window; Settings › Startup & display (Window / Kiosk) does not apply here. For full screen use Chrome menu › Add to Home screen. To start at boot, use Termux:Boot (Step 6); the Start-with-device switch only shows these steps on Android.
 - If something else uses 8461, Termux asks for another port. Press Enter to let Aazhni pick a free one.
 - Your data lives in `~/aazhni/data` inside Termux. Uninstalling Termux deletes it, so back it up first (Step 7).
 - To start Aazhni again later, open Termux and run the command again. Step 6 makes it start by itself.

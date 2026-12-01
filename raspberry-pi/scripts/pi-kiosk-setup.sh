@@ -18,9 +18,18 @@ case "$(uname -m)" in
 esac
 
 # Browser and fonts for every Indian script (skipped when offline and already present)
-apt-get install -y chromium-browser fonts-noto-core fonts-noto-ui-core 2>/dev/null || \
-  apt-get install -y chromium fonts-noto-core 2>/dev/null || \
-  echo "Could not install packages (offline?). Install chromium + fonts-noto later."
+apt-get update 2>/dev/null || echo "apt-get update failed (offline?); using the package lists on disk."
+apt-get install -y chromium fonts-noto-core 2>/dev/null || \
+  apt-get install -y chromium-browser fonts-noto-core fonts-noto-ui-core 2>/dev/null || \
+  echo "Could not install packages (offline?). Install chromium + fonts-noto-core later."
+
+# Check the Malayalam and Tamil fonts really arrived
+for LANG_CODE in ml ta; do
+  if [ -z "$(fc-list :lang=$LANG_CODE 2>/dev/null)" ]; then
+    echo "WARNING: no system font for :lang=$LANG_CODE. Aazhni still shows every language from its bundled fonts;"
+    echo "         other apps on this Pi may not. Fix: sudo apt-get install fonts-noto-core"
+  fi
+done
 
 mkdir -p "$APP_DIR" "$DATA_DIR"
 cp "$BIN" "$APP_DIR/aazhni"
@@ -36,7 +45,7 @@ After=network.target
 
 [Service]
 User=$KIOSK_USER
-ExecStart=$APP_DIR/aazhni -data $DATA_DIR
+ExecStart=$APP_DIR/aazhni -data $DATA_DIR -open none
 Restart=always
 
 [Install]
@@ -59,7 +68,11 @@ URL_FILE=$DATA_DIR/aazhni.url
 i=0
 while [ ! -s "\$URL_FILE" ] && [ \$i -lt 60 ]; do sleep 1; i=\$((i+1)); done
 URL=\$(cat "\$URL_FILE" 2>/dev/null || echo http://localhost:8461)
-exec $BROWSER --kiosk --noerrdialogs --disable-infobars --check-for-update-interval=31536000 --app="\$URL"
+# Settings > Startup & display decides kiosk or window (kiosk if unreadable)
+FLAG=--kiosk
+MODE=\$(wget -qO- "\$URL/api/startup" 2>/dev/null | grep -o '"mode":"[a-z]*"' | head -1)
+[ "\$MODE" = '"mode":"window"' ] && FLAG=
+exec $BROWSER \$FLAG --noerrdialogs --disable-infobars --check-for-update-interval=31536000 --app="\$URL"
 KSH
 chmod +x "$APP_DIR/kiosk.sh"
 KIOSK="$APP_DIR/kiosk.sh"

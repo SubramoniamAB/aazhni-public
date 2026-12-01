@@ -9,4 +9,11 @@ case "$(uname -m)" in
   *) BIN=aazhni-linux-amd64 ;;
 esac
 chmod +x "$BIN"
-exec ./"$BIN" -data data -open kiosk
+# The screen opens as saved in Settings (Startup & display).
+# --kiosk or --window overrides it for this run.
+MODE=
+case "$1" in
+  --kiosk) MODE="-open kiosk" ;;
+  --window) MODE="-open window" ;;
+esac
+exec ./"$BIN" -data data $MODE

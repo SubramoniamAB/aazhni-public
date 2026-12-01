@@ -4,10 +4,10 @@
 
 Aazhni is one program plus a `data` folder. Nothing is installed system-wide on Windows, macOS or Linux PCs: unzip, run, open the screen. On a Raspberry Pi a setup script makes it start full screen at power-on.
 
-The release has one folder per operating system. Each folder is complete on its own: copy or zip just the one you need. The same folders also come as separate zips, `aazhni-1.0.1-<os>.zip`.
+The release has one folder per operating system. Each folder is complete on its own: copy or zip just the one you need. The same folders also come as separate zips, `aazhni-1.0.2-<os>.zip`.
 
 ```
-aazhni-1.0.1/
+aazhni-1.0.2/
 ├── windows/                     Windows 10/11 (64-bit)
 │   ├── aazhni-windows-amd64.exe
 │   ├── scripts/start-windows.bat
@@ -84,7 +84,7 @@ Tablet step-by-step: [INSTALL-TABLET.md](INSTALL-TABLET.md).
 
 | Need | Why | Notes |
 |---|---|---|
-| The zip for your device, `aazhni-1.0.1-<os>.zip` (or the full `aazhni-1.0.1.zip`) | The program and scripts | Unzip with the built-in tool on Windows/macOS, or `unzip` on Linux |
+| The zip for your device, `aazhni-1.0.2-<os>.zip` (or the full `aazhni-1.0.2.zip`) | The program and scripts | Unzip with the built-in tool on Windows/macOS, or `unzip` on Linux |
 | A Chromium-based browser: Chrome, Edge or Chromium | Shows the screens full screen | Firefox and Safari work in a normal window, without kiosk mode |
 | About 60 MB free for the full release (10 MB with only your device's binary), plus your songs and photos | Program and `data/` folder | A USB stick or SD card is fine |
 | A free TCP port | Aazhni's address | 8461 by default; Aazhni asks for another one or moves on if it is taken |
@@ -118,19 +118,19 @@ No Go, Python, database, Node or admin rights are needed to run Aazhni on a PC o
 
 ## Windows 10 / 11
 
-1. Unzip `aazhni-1.0.1-windows.zip` (or copy the `windows` folder of the full release) to a folder or a USB stick, e.g. `D:\Aazhni`.
+1. Unzip `aazhni-1.0.2-windows.zip` (or copy the `windows` folder of the full release) to a folder or a USB stick, e.g. `D:\Aazhni`.
 2. Double-click `scripts\start-windows.bat`.
    - A black **Aazhni** window opens (that is Aazhni running; minimise it, don't close it), then Edge opens the screen full screen. If the port is taken, that window asks for another one.
    - The first time, Windows SmartScreen may say "Windows protected your PC": choose **More info › Run anyway**. Windows Firewall may ask about network access: allow **Private networks** if phones should reach it; otherwise cancel.
-3. Leave kiosk mode with **Alt+F4**. Stop Aazhni by closing the Aazhni window.
+3. Leave kiosk mode with **Alt+F4** (or Settings › Startup & display › Close Aazhni screen). To open in a normal window instead, choose Window there, or run `start-windows.bat --window`. Stop Aazhni by closing the Aazhni window.
 
 Start at login (optional): press **Win+R**, type `shell:startup`, and put a shortcut to `start-windows.bat` there.
 
-Manual start: `aazhni-windows-amd64.exe -data data -open kiosk`. Without `-open`, open `http://localhost:8461` yourself.
+Manual start: `aazhni-windows-amd64.exe -data data` opens the screen as saved in Settings › Startup & display (kiosk by default); add `-open window` or `-open kiosk` to override, or `-open none` to open nothing.
 
 ## macOS
 
-1. Unzip `aazhni-1.0.1-macos.zip` (or copy the `macos` folder) to a folder, e.g. `~/Aazhni`.
+1. Unzip `aazhni-1.0.2-macos.zip` (or copy the `macos` folder) to a folder, e.g. `~/Aazhni`.
 2. Double-click `scripts/start-mac.command`.
    - If macOS says the file can't be opened: right-click it › **Open** › **Open**. The script removes the download quarantine flag from the Aazhni binary itself.
    - A Terminal window runs Aazhni (keep it open; it asks for a new port there if 8461 is taken), then Chrome opens full screen if installed, otherwise your default browser.
@@ -141,11 +141,11 @@ Start at login (optional): System Settings › General › Login Items › **+**
 ## Ubuntu / Debian / other Linux PCs
 
 ```sh
-unzip aazhni-1.0.1-linux.zip && cd aazhni-1.0.1-linux
+unzip aazhni-1.0.2-linux.zip && cd aazhni-1.0.2-linux
 sh scripts/start-linux.sh
 ```
 
-The script picks the right binary (amd64, arm64 or armv7), starts Aazhni and opens Chromium or Chrome in kiosk mode, falling back to your default browser. Install a browser and the Indian fonts once if needed:
+The script picks the right binary (amd64, arm64 or armv7), starts Aazhni and opens Chromium or Chrome as saved in Settings › Startup & display (kiosk by default; `--window` or `--kiosk` on the script overrides it), falling back to your default browser. Install a browser and the Indian fonts once if needed:
 
 ```sh
 sudo apt install chromium-browser fonts-noto-core fonts-noto-ui-core   # or: sudo snap install chromium
@@ -158,7 +158,7 @@ To run as a service that starts at boot (any Debian-based mini PC), run `sudo sh
 ### Option A: Raspberry Pi OS + setup script (recommended)
 
 1. On any PC, use **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)** to write **Raspberry Pi OS (64-bit) with desktop** (Bookworm) to a microSD card or USB stick. In the Imager settings set the user name (e.g. `pi`), Wi-Fi (optional) and time zone **Asia/Kolkata**.
-2. Copy the `raspberry-pi` folder (or unzip `aazhni-1.0.1-raspberry-pi.zip`) to the Pi (USB stick, or `scp`).
+2. Copy the `raspberry-pi` folder (or unzip `aazhni-1.0.2-raspberry-pi.zip`) to the Pi (USB stick, or `scp`).
 3. On the Pi, open a terminal in that folder and run:
 
    ```sh
@@ -170,7 +170,8 @@ To run as a service that starts at boot (any Debian-based mini PC), run `sudo sh
    - copies the binary to `/opt/aazhni/aazhni` and keeps data in `/var/lib/aazhni`
    - installs Chromium and Noto fonts for every Indian script (skipped if offline)
    - creates the `aazhni` systemd service (starts at boot, restarts on crash)
-   - opens Chromium in kiosk mode at login (labwc on Bookworm, LXDE on older images)
+   - opens Chromium at login as saved in Settings › Startup & display, kiosk by default (labwc on Bookworm, LXDE on older images); the service itself runs with `-open none`
+   - runs `apt-get update`, installs chromium and fonts-noto-core, and warns if Malayalam or Tamil fonts are missing
    - gives the service user the app folder, so in-app updates can replace the binary
 4. After the reboot the setup wizard appears full screen.
 
@@ -212,7 +213,7 @@ Samsung Galaxy Tab and other tablets: step-by-step guide with F-Droid, Termux, k
    ```
 
    If no Allow prompt appears: Android Settings › Apps › Termux › Permissions › **Files and media** (or Storage) › Allow, then run `termux-setup-storage` again.
-3. From the `android` folder (or `aazhni-1.0.1-android.zip`), put `aazhni-android-arm64` and `scripts/start-android.sh` in the device's **Download** folder (USB cable, Drive, or pen drive), then copy them into Termux and start:
+3. From the `android` folder (or `aazhni-1.0.2-android.zip`), put `aazhni-android-arm64` and `scripts/start-android.sh` in the device's **Download** folder (USB cable, Drive, or pen drive), then copy them into Termux and start:
 
    ```sh
    mkdir -p ~/aazhni/scripts
@@ -277,7 +278,7 @@ To change Aazhni or build it yourself, install Go 1.22 or newer (https://go.dev/
 | Weather or the ticker says "could not reach the internet" but the browser works | Aazhni itself goes online for weather, drive times and ticker rates. Office and some home networks need a proxy, which the browser knows but Aazhni does not. Add one line to the start script before Aazhni starts. Windows, in `scripts\start-windows.bat`: `set HTTPS_PROXY=http://proxy.example.com:8080`. macOS / Linux / Pi, in the start script or the service: `export HTTPS_PROXY=http://proxy.example.com:8080`. Ask your IT team for the proxy address. Settings › Weather & traffic shows the result after a restart. |
 | Traffic: "Turn on Routes API", "key is limited to websites", "billing" | Google Cloud console › APIs & Services: enable **Routes API** (drive times) and **Maps JavaScript API** (map); Credentials › your key › Application restrictions **None** (Aazhni asks Google from the device for drive times); billing must be on (Google's free monthly credit covers a home screen). Setup › Weather & traffic › **Check** tests the key at once. |
 | Traffic map stays a sample map after adding a key | Reload the screen once after saving a new key. If Google refuses the key the map says why. |
-| Boxes instead of letters | English text uses the Inter font built into Aazhni. Indian scripts use the device's own fonts: built into Windows 10/11 (Nirmala UI), macOS, Android and ChromeOS. On Linux and the Pi install `fonts-noto-core` (`pi-kiosk-setup.sh` does this), then restart the browser. |
+| Boxes instead of letters | English text uses the Inter font built into Aazhni. Indian scripts use Noto Sans fonts bundled in `web/fonts/indic/` when present, else the device's own fonts: built into Windows 10/11 (Nirmala UI), macOS, Android and ChromeOS. On Linux and the Pi install `fonts-noto-core` (`pi-kiosk-setup.sh` does this), then restart the browser. |
 | Port in use | Aazhni asks for another port in its window, or moves to 8462–8469 by itself. Change it later in Settings › Device & port. |
 | Phone can't reach the device | Same Wi-Fi? Allow the firewall prompt (Windows: Private network). |
 | Wrong time offline | Settings › Date & time › set by hand; fit a clock module on a Pi. |
