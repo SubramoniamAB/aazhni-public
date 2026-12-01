@@ -4,10 +4,10 @@
 
 Aazhni is one program plus a `data` folder. Nothing is installed system-wide on Windows, macOS or Linux PCs: unzip, run, open the screen. On a Raspberry Pi a setup script makes it start full screen at power-on.
 
-The release has one folder per operating system. Each folder is complete on its own: copy or zip just the one you need. The same folders also come as separate zips, `aazhni-0.5.4-<os>.zip`.
+The release has one folder per operating system. Each folder is complete on its own: copy or zip just the one you need. The same folders also come as separate zips, `aazhni-1.0.0-<os>.zip`.
 
 ```
-aazhni-0.5.4/
+aazhni-1.0.0/
 ├── windows/                     Windows 10/11 (64-bit)
 │   ├── aazhni-windows-amd64.exe
 │   ├── scripts/start-windows.bat
@@ -84,7 +84,7 @@ Tablet step-by-step: [INSTALL-TABLET.md](INSTALL-TABLET.md).
 
 | Need | Why | Notes |
 |---|---|---|
-| The zip for your device, `aazhni-0.5.4-<os>.zip` (or the full `aazhni-0.5.4.zip`) | The program and scripts | Unzip with the built-in tool on Windows/macOS, or `unzip` on Linux |
+| The zip for your device, `aazhni-1.0.0-<os>.zip` (or the full `aazhni-1.0.0.zip`) | The program and scripts | Unzip with the built-in tool on Windows/macOS, or `unzip` on Linux |
 | A Chromium-based browser: Chrome, Edge or Chromium | Shows the screens full screen | Firefox and Safari work in a normal window, without kiosk mode |
 | About 60 MB free for the full release (10 MB with only your device's binary), plus your songs and photos | Program and `data/` folder | A USB stick or SD card is fine |
 | A free TCP port | Aazhni's address | 8461 by default; Aazhni asks for another one or moves on if it is taken |
@@ -110,6 +110,7 @@ No Go, Python, database, Node or admin rights are needed to run Aazhni on a PC o
 | For | You need |
 |---|---|
 | Weather | Internet (no key) |
+| Gold, silver and currency ticker | Internet, to reach `api.gold-api.com` and `open.er-api.com` (no key); offline it keeps the last rates |
 | Traffic, live map, 3D home view | Internet and your own Google Maps Platform key with billing enabled (see the end of this guide) |
 | Keeping time on a Pi through power cuts | Pi 5 RTC battery, or a DS3231 clock module for Pi 3/4 |
 | Phones adding songs and photos | Phone and Aazhni on the same Wi-Fi |
@@ -117,7 +118,7 @@ No Go, Python, database, Node or admin rights are needed to run Aazhni on a PC o
 
 ## Windows 10 / 11
 
-1. Unzip `aazhni-0.5.4-windows.zip` (or copy the `windows` folder of the full release) to a folder or a USB stick, e.g. `D:\Aazhni`.
+1. Unzip `aazhni-1.0.0-windows.zip` (or copy the `windows` folder of the full release) to a folder or a USB stick, e.g. `D:\Aazhni`.
 2. Double-click `scripts\start-windows.bat`.
    - A black **Aazhni** window opens (that is Aazhni running; minimise it, don't close it), then Edge opens the screen full screen. If the port is taken, that window asks for another one.
    - The first time, Windows SmartScreen may say "Windows protected your PC": choose **More info › Run anyway**. Windows Firewall may ask about network access: allow **Private networks** if phones should reach it; otherwise cancel.
@@ -129,7 +130,7 @@ Manual start: `aazhni-windows-amd64.exe -data data -open kiosk`. Without `-open`
 
 ## macOS
 
-1. Unzip `aazhni-0.5.4-macos.zip` (or copy the `macos` folder) to a folder, e.g. `~/Aazhni`.
+1. Unzip `aazhni-1.0.0-macos.zip` (or copy the `macos` folder) to a folder, e.g. `~/Aazhni`.
 2. Double-click `scripts/start-mac.command`.
    - If macOS says the file can't be opened: right-click it › **Open** › **Open**. The script removes the download quarantine flag from the Aazhni binary itself.
    - A Terminal window runs Aazhni (keep it open; it asks for a new port there if 8461 is taken), then Chrome opens full screen if installed, otherwise your default browser.
@@ -140,7 +141,7 @@ Start at login (optional): System Settings › General › Login Items › **+**
 ## Ubuntu / Debian / other Linux PCs
 
 ```sh
-unzip aazhni-0.5.4-linux.zip && cd aazhni-0.5.4-linux
+unzip aazhni-1.0.0-linux.zip && cd aazhni-1.0.0-linux
 sh scripts/start-linux.sh
 ```
 
@@ -157,7 +158,7 @@ To run as a service that starts at boot (any Debian-based mini PC), run `sudo sh
 ### Option A: Raspberry Pi OS + setup script (recommended)
 
 1. On any PC, use **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)** to write **Raspberry Pi OS (64-bit) with desktop** (Bookworm) to a microSD card or USB stick. In the Imager settings set the user name (e.g. `pi`), Wi-Fi (optional) and time zone **Asia/Kolkata**.
-2. Copy the `raspberry-pi` folder (or unzip `aazhni-0.5.4-raspberry-pi.zip`) to the Pi (USB stick, or `scp`).
+2. Copy the `raspberry-pi` folder (or unzip `aazhni-1.0.0-raspberry-pi.zip`) to the Pi (USB stick, or `scp`).
 3. On the Pi, open a terminal in that folder and run:
 
    ```sh
@@ -211,7 +212,7 @@ Samsung Galaxy Tab and other tablets: step-by-step guide with F-Droid, Termux, k
    ```
 
    If no Allow prompt appears: Android Settings › Apps › Termux › Permissions › **Files and media** (or Storage) › Allow, then run `termux-setup-storage` again.
-3. From the `android` folder (or `aazhni-0.5.4-android.zip`), put `aazhni-android-arm64` and `scripts/start-android.sh` in the device's **Download** folder (USB cable, Drive, or pen drive), then copy them into Termux and start:
+3. From the `android` folder (or `aazhni-1.0.0-android.zip`), put `aazhni-android-arm64` and `scripts/start-android.sh` in the device's **Download** folder (USB cable, Drive, or pen drive), then copy them into Termux and start:
 
    ```sh
    mkdir -p ~/aazhni/scripts
@@ -273,7 +274,7 @@ To change Aazhni or build it yourself, install Go 1.22 or newer (https://go.dev/
 
 | Problem | Fix |
 |---|---|
-| Weather says "could not reach the internet" but the browser works | Aazhni itself goes online for weather and drive times. Office and some home networks need a proxy, which the browser knows but Aazhni does not. Add one line to the start script before Aazhni starts. Windows, in `scripts\start-windows.bat`: `set HTTPS_PROXY=http://proxy.example.com:8080`. macOS / Linux / Pi, in the start script or the service: `export HTTPS_PROXY=http://proxy.example.com:8080`. Ask your IT team for the proxy address. Settings › Weather & traffic shows the result after a restart. |
+| Weather or the ticker says "could not reach the internet" but the browser works | Aazhni itself goes online for weather, drive times and ticker rates. Office and some home networks need a proxy, which the browser knows but Aazhni does not. Add one line to the start script before Aazhni starts. Windows, in `scripts\start-windows.bat`: `set HTTPS_PROXY=http://proxy.example.com:8080`. macOS / Linux / Pi, in the start script or the service: `export HTTPS_PROXY=http://proxy.example.com:8080`. Ask your IT team for the proxy address. Settings › Weather & traffic shows the result after a restart. |
 | Traffic: "Turn on Routes API", "key is limited to websites", "billing" | Google Cloud console › APIs & Services: enable **Routes API** (drive times) and **Maps JavaScript API** (map); Credentials › your key › Application restrictions **None** (Aazhni asks Google from the device for drive times); billing must be on (Google's free monthly credit covers a home screen). Setup › Weather & traffic › **Check** tests the key at once. |
 | Traffic map stays a sample map after adding a key | Reload the screen once after saving a new key. If Google refuses the key the map says why. |
 | Boxes instead of letters | English text uses the Inter font built into Aazhni. Indian scripts use the device's own fonts: built into Windows 10/11 (Nirmala UI), macOS, Android and ChromeOS. On Linux and the Pi install `fonts-noto-core` (`pi-kiosk-setup.sh` does this), then restart the browser. |

@@ -1,4 +1,4 @@
-Aazhni 0.5.4 · Android phones, tablets, Android TV (Termux)
+Aazhni 1.0.0 · Android phones, tablets, Android TV (Termux)
 
 In Termux: termux-setup-storage, copy both files to ~/aazhni and ~/aazhni/scripts, then: cd ~/aazhni && sh scripts/start-android.sh. See INSTALL-TABLET.md.
 

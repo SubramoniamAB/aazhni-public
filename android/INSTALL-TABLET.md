@@ -74,7 +74,7 @@ termux-setup-storage             # tap Allow; creates ~/storage/downloads
 
 ### Step 3: copy Aazhni to the tablet
 
-From the `android` folder of the release (or `aazhni-0.5.4-android.zip`), you need two files:
+From the `android` folder of the release (or `aazhni-1.0.0-android.zip`), you need two files:
 
 - `aazhni-android-arm64`
 - `scripts/start-android.sh`
@@ -111,6 +111,14 @@ cd ~/aazhni && sh scripts/start-android.sh
 2. **Landscape:** swipe down the quick panel and turn off **Portrait** (auto-rotate on), then hold the tablet in landscape.
 3. **Keep the screen on Aazhni:** Settings › Security and privacy › More security settings › **Pin windows** › on. Open Aazhni, tap the Recents button, tap the Aazhni icon at the top of its card › **Pin this app**. To unpin, hold Back and Recents together.
 4. **Screen timeout:** Settings › Display › Screen timeout › **10 minutes**, the longest. For an always-on screen, Settings › Developer options › **Stay awake** keeps it on while charging (enable Developer options as in Step 6b). Aazhni's screen saver starts with one touch on **Saver** in the bottom bar, or by itself if you switch that on in Settings › Screen saver.
+
+### Internet hosts
+
+Aazhni reaches these online hosts when the tablet is connected: `api.gold-api.com` and `open.er-api.com` for the gold, silver and currency ticker (plus the weather, map and update hosts). Offline, the ticker keeps the last rates marked NOT LATEST.
+
+### Keep the screen on
+
+Switch on **Keep screen on while Aazhni is open**: tap the ☀ button next to Medicines on Home, or Settings › Screen saver. The tablet then does not sleep while Aazhni is open in Chrome. Allow it in Chrome if asked. It works in Chrome on Android, Windows, macOS and Linux; if the browser does not support it, Aazhni says so. Aazhni's own screen saver still works.
 
 ### Step 6: keep Aazhni running
 

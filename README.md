@@ -6,7 +6,7 @@
 
 **A touch-screen home cockpit for Indian families.** One screen on the wall or the table shows the family's day: both states' traditional calendars, festivals and holidays, birthdays and renewals, weather, traffic, to-do, a pinned note, music and photos. It looks and feels like a modern car screen, works in the family's own language, and keeps working with no internet.
 
-Version 0.5.4 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
+Version 1.0.0 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
 Made by **Subramoniam AB (SAB)** · subramoniamag@gmail.com
 
 ![Aazhni home screen](docs/screenshots/01-home.png)
@@ -34,11 +34,25 @@ The home screen is at the top of this page. The About screen:
 
 ![About Aazhni](docs/screenshots/06-about.png)
 
+Trips, with the trip page:
+
+![Trips](docs/screenshots/17-trips.png)
+
+Medicines:
+
+![Medicines](docs/screenshots/13-medicines.png)
+
+The gold, silver and currency ticker settings:
+
+![Ticker settings](docs/screenshots/23-ticker-settings.png)
+
+> Indian language translations were written by an AI model, not a native speaker; someone fluent should check them.
+
 The other screenshots are in the **`screenshots`** folder beside the release in `build` (and in `docs/screenshots/` in the source and release). They are 2560×1600, taken on a 1280×800 screen.
 
 | File in `screenshots` | What it shows |
 |---|---|
-| `01-home.png` | **Home** (with the trip pill and trip rows in Upcoming): today in both states' calendars (Tamil Nadu and Kerala) with ‹ › to step days, tithi, nakshatra, Rahu kalam and Yamagandam, weather for two pincodes, traffic coloured by congestion with a moving car, upcoming birthdays and festivals, pinned note, photo slideshow, to-do, music, the Medicines pill next to Help with today's doses in Upcoming, and the dock with the one-touch Saver |
+| `01-home.png` | **Home** (with the ticker above the bottom bar, the trip pill and trip rows in Upcoming): today in both states' calendars (Tamil Nadu and Kerala) with ‹ › to step days, tithi, nakshatra, Rahu kalam and Yamagandam, weather for two pincodes, traffic coloured by congestion with a moving car, upcoming birthdays and festivals, pinned note, photo slideshow, to-do, music, the Medicines pill next to Help with today's doses in Upcoming, and the dock with the one-touch Saver |
 | `02-calendar.png` | **Calendar**: a month with both states' dates in their own scripts, festivals, holidays and family events; the selected day's panchang |
 | `03-holidays.png` | **Holidays · year list**: national and both states' holidays and festivals by month, filterable by state |
 | `04-time-zones.png` | **Time zones** (setup): India map with major cities, world map zoomed to cities, home and second clocks |
@@ -60,6 +74,9 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 | `20-rear-seat.png` | **Rear seat mode**: Photos, Draw and Trip songs, planned arrival, next medicine; hold 2 seconds to exit |
 | `21-packing-lists.png` | **Packing lists**: nine ready lists, saved own lists (here Foreign trip) and Other (name it) |
 | `22-two-surprises.png` | **Two surprises on one day**: the Next surprise (2 of 2) button in English and the state language, and a dot per surprise |
+| `23-ticker-settings.png` | **Settings › Gold, silver & currency ticker**: switch, preview strip, position, gold and silver units, currency chips with flags, speed and notices |
+| `24-ticker-top.png` | **Ticker at the top**: the strip under the top bar on Home |
+| `25-ticker-offline.png` | **Ticker offline**: last rates kept, red NO INTERNET · NOT LATEST note with the last update time |
 | `aazhni-logo-white.png` | Logo with tagline on white (`aazhni-mark-white.png`: house mark only) |
 
 `docs/screenshots/` also has the other screens at 1280×800: Reminders, To-do, Weather, Photos, Music, Clock, festival and birthday surprises, screen saver, Settings (features, updates, port), setup (states, time zones), Help, the 7-inch layout (1024×600) and the TV layout (1920×1080).
@@ -131,6 +148,17 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - Port 8461 by default; asks for another if it is taken, and can be changed in Settings › Device & port.
 - One binary for Raspberry Pi, Jetson, Linux, Windows, macOS and Android (Termux), including Samsung Galaxy Tab tablets.
 - Data in one folder (`data/`): back it up by copying it.
+
+## Changes in 1.0.0
+
+- **Gold, silver and currency ticker**: a scrolling LED strip on Home (English only) with gold 24K / 22K, silver and chosen currencies in rupees, with the change since the last reading. Bottom (above the bottom bar) or top; units, currencies and speed in Settings › Gold, silver & currency ticker. Needs internet (api.gold-api.com, open.er-api.com); offline it keeps the last rates marked NOT LATEST.
+- **Traffic screen**: clear ↻ refresh button and the car on the route keeps moving after a refresh.
+- **Keep screen on**: ☀ button on Home and a switch in Settings › Screen saver.
+- **Home header**: the family symbol no longer overlaps the second time zone and the buttons.
+
+## Changes in 0.5.5
+
+- Surprises: national and all-India festival lines now come in Hindi, Kannada, Telugu, Marathi, Gujarati, Bengali, Punjabi, Odia and Assamese too, in the home language.
 
 ## Changes in 0.5.4
 
@@ -232,26 +260,26 @@ Each release has one folder per operating system, and one zip per folder for han
 
 | Folder (zip) | For | Binaries inside | Start with |
 |---|---|---|---|
-| `windows/` (`aazhni-0.5.4-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
-| `macos/` (`aazhni-0.5.4-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
-| `linux/` (`aazhni-0.5.4-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
-| `raspberry-pi/` (`aazhni-0.5.4-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
-| `android/` (`aazhni-0.5.4-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
+| `windows/` (`aazhni-1.0.0-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
+| `macos/` (`aazhni-1.0.0-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
+| `linux/` (`aazhni-1.0.0-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
+| `raspberry-pi/` (`aazhni-1.0.0-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
+| `android/` (`aazhni-1.0.0-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
 | `update-tools/` | Whoever runs an update server | none (`make-update.sh`, `manifest.sample.json`) | [UPDATE.md](UPDATE.md) |
 
 ```
 build/
-├── screenshots/                   20 screenshots + logo on white, for sharing
-├── aazhni-0.5.4/                  full release, all OS folders
+├── screenshots/                   25 screenshots + logo on white, for sharing
+├── aazhni-1.0.0/                  full release, all OS folders
 │   ├── windows/  macos/  linux/  raspberry-pi/  android/  update-tools/
 │   └── README.md  INSTALL.md  INSTALL-TABLET.md  UPDATE.md  docs/
-├── aazhni-0.5.4-windows.zip       = windows/       (only this goes to a Windows user)
-├── aazhni-0.5.4-macos.zip         = macos/
-├── aazhni-0.5.4-linux.zip         = linux/
-├── aazhni-0.5.4-raspberry-pi.zip  = raspberry-pi/
-├── aazhni-0.5.4-android.zip       = android/
-├── aazhni-0.5.4.zip               full release in one zip
-└── aazhni-src-0.5.4.zip           source code, for development
+├── aazhni-1.0.0-windows.zip       = windows/       (only this goes to a Windows user)
+├── aazhni-1.0.0-macos.zip         = macos/
+├── aazhni-1.0.0-linux.zip         = linux/
+├── aazhni-1.0.0-raspberry-pi.zip  = raspberry-pi/
+├── aazhni-1.0.0-android.zip       = android/
+├── aazhni-1.0.0.zip               full release in one zip
+└── aazhni-src-1.0.0.zip           source code, for development
 ```
 
 Each OS folder has a `README.txt` with the start steps. The start scripts live in `scripts/` and expect the binary one folder up, so keep the folder as it is. The Raspberry Pi binaries are the same files as the ARM ones in `linux/`; the Pi folder adds the kiosk and card-image scripts. Full steps for every device: [INSTALL.md](INSTALL.md).
@@ -339,7 +367,7 @@ Or on Ubuntu: `sudo snap install go --classic`.
 ### Work on Aazhni
 
 ```sh
-unzip aazhni-src-0.5.4.zip -d aazhni-src && cd aazhni-src
+unzip aazhni-src-1.0.0.zip -d aazhni-src && cd aazhni-src
 go test ./...                       # calendar, festival dates, port, update tests
 go run . -web web -open window      # UI served from disk: edit web/ and reload the browser
 sh scripts/build.sh                 # dist/aazhni-<version>/<os>/ folders + dist/aazhni-<version>-<os>.zip
@@ -347,7 +375,7 @@ sh scripts/build.sh                 # dist/aazhni-<version>/<os>/ folders + dist
 
 - `-web web` reads the screens from the `web/` folder, so HTML/JS changes show on reload. Without it the built-in copy is used.
 - Data for development goes in `./data` (delete it to see the setup wizard again).
-- Version number: `Version` in `main.go`; the build script takes `VERSION=0.5.4 sh scripts/build.sh`.
+- Version number: `Version` in `main.go`; the build script takes `VERSION=1.0.0 sh scripts/build.sh`.
 - Festival and holiday data: edit `tools/festival_data.py`, `tools/festival_rules.py` or `tools/holidays_2026.txt`, then run `python3 tools/build_catalog.py` and `go test ./internal/festival/`.
 - Making an update for devices: see [UPDATE.md](UPDATE.md) (`scripts/make-update.sh`; in a release it is in `update-tools/`).
 - Code name: the Go module is `jiggie`; the product and binaries are Aazhni.
