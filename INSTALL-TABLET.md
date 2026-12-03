@@ -74,7 +74,7 @@ termux-setup-storage             # tap Allow; creates ~/storage/downloads
 
 ### Step 3: copy Aazhni to the tablet
 
-From the `android` folder of the release (or `aazhni-1.0.2-android.zip`), you need two files:
+From the `android` folder of the release (or `aazhni-1.0.3-android.zip`), you need two files:
 
 - `aazhni-android-arm64`
 - `scripts/start-android.sh`

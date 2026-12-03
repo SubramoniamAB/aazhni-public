@@ -87,7 +87,7 @@ aazhni-updates/
 Make it with one command from a release folder. The script collects the binaries from the release's OS folders (`windows/`, `macos/`, `linux/`, `raspberry-pi/`, `android/`):
 
 ```sh
-sh aazhni-1.0.2/update-tools/make-update.sh aazhni-1.0.2 aazhni-updates 1.0.2 holidays-2027.json
+sh aazhni-1.0.3/update-tools/make-update.sh aazhni-1.0.3 aazhni-updates 1.0.3 holidays-2027.json
 ```
 
 The script copies the binaries and packs and writes `manifest.json` with each file's SHA-256. Upload the whole `aazhni-updates` folder, then set its URL as the update address on each device.
@@ -96,19 +96,19 @@ The script copies the binaries and packs and writes `manifest.json` with each fi
 
 ```json
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "notes": "2027 state holiday lists; fixes",
   "packs": [
     { "name": "holidays-2027.json", "version": "2027.1", "url": "packs/holidays-2027.json", "sha256": "…" }
   ],
   "binaries": {
-    "linux-arm64":   { "name": "aazhni-linux-arm64",       "version": "1.0.2", "url": "bin/aazhni-linux-arm64",       "sha256": "…" },
-    "linux-arm":     { "name": "aazhni-linux-armv7",       "version": "1.0.2", "url": "bin/aazhni-linux-armv7",       "sha256": "…" },
-    "linux-amd64":   { "name": "aazhni-linux-amd64",       "version": "1.0.2", "url": "bin/aazhni-linux-amd64",       "sha256": "…" },
-    "windows-amd64": { "name": "aazhni-windows-amd64.exe", "version": "1.0.2", "url": "bin/aazhni-windows-amd64.exe", "sha256": "…" },
-    "darwin-arm64":  { "name": "aazhni-darwin-arm64",      "version": "1.0.2", "url": "bin/aazhni-darwin-arm64",      "sha256": "…" },
-    "darwin-amd64":  { "name": "aazhni-darwin-amd64",      "version": "1.0.2", "url": "bin/aazhni-darwin-amd64",      "sha256": "…" },
-    "android-arm64": { "name": "aazhni-android-arm64",     "version": "1.0.2", "url": "bin/aazhni-android-arm64",     "sha256": "…" }
+    "linux-arm64":   { "name": "aazhni-linux-arm64",       "version": "1.0.3", "url": "bin/aazhni-linux-arm64",       "sha256": "…" },
+    "linux-arm":     { "name": "aazhni-linux-armv7",       "version": "1.0.3", "url": "bin/aazhni-linux-armv7",       "sha256": "…" },
+    "linux-amd64":   { "name": "aazhni-linux-amd64",       "version": "1.0.3", "url": "bin/aazhni-linux-amd64",       "sha256": "…" },
+    "windows-amd64": { "name": "aazhni-windows-amd64.exe", "version": "1.0.3", "url": "bin/aazhni-windows-amd64.exe", "sha256": "…" },
+    "darwin-arm64":  { "name": "aazhni-darwin-arm64",      "version": "1.0.3", "url": "bin/aazhni-darwin-arm64",      "sha256": "…" },
+    "darwin-amd64":  { "name": "aazhni-darwin-amd64",      "version": "1.0.3", "url": "bin/aazhni-darwin-amd64",      "sha256": "…" },
+    "android-arm64": { "name": "aazhni-android-arm64",     "version": "1.0.3", "url": "bin/aazhni-android-arm64",     "sha256": "…" }
   }
 }
 ```
@@ -189,6 +189,12 @@ Full list: [INSTALL.md › Downloads and links](INSTALL.md#downloads-and-links).
 | not an Aazhni update pack | The JSON has no `version`, or no `holidays` and no `festivals`. |
 | Pi set up before 0.3.0 (when the app was called Jiggie) | An online update keeps working: the new program replaces `/opt/jiggie/jiggie` and keeps `/var/lib/jiggie`. To move to the new names and the port-aware kiosk: `sudo systemctl disable --now jiggie`, `sudo cp -r /var/lib/jiggie /var/lib/aazhni`, then run `pi-kiosk-setup.sh` from 0.3.0. |
 | App update doesn't apply on a Pi | Run `pi-kiosk-setup.sh` from 0.2.1 or later once, so the service user owns `/opt/aazhni`. |
+
+## Changes in 1.0.3
+
+- **Startup & display fix**: a fresh install now opens as a normal **Window**, not Kiosk; Kiosk only when selected in Settings › Startup & display. This fixes Aazhni starting full screen (kiosk) on TV, Pi, Linux, Windows and macOS with no easy way back. The saved choice is kept across updates.
+- The saved mode now applies on the Android tablet: `start-android.sh` no longer forces `-open window`. On Android the browser has no kiosk switch, so kiosk there means the browser’s Add to Home screen.
+- Pi kiosk launcher follows the saved choice (window when nothing is saved).
 
 ## Changes in 1.0.2
 

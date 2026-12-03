@@ -6,7 +6,7 @@
 
 **A touch-screen home cockpit for Indian families.** One screen on the wall or the table shows the family's day: both states' traditional calendars, festivals and holidays, birthdays and renewals, weather, traffic, to-do, a pinned note, music and photos. It looks and feels like a modern car screen, works in the family's own language, and keeps working with no internet.
 
-Version 1.0.2 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
+Version 1.0.3 · Code name Jiggie · Holiday data 2026.3 (2026 lists, 2027 dates checked, later years by rule)
 Made by **Subramoniam AB (SAB)** · subramoniamag@gmail.com
 
 ![Aazhni home screen](docs/screenshots/01-home.png)
@@ -57,7 +57,7 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 | `03-holidays.png` | **Holidays · year list**: national and both states' holidays and festivals by month, filterable by state |
 | `04-time-zones.png` | **Time zones** (setup): India map with major cities, world map zoomed to cities, home and second clocks |
 | `05-photo-slideshow.png` | **Photo slideshow**: only the photos you picked; 5 / 8 / 15 s, previous, pause, next, stop |
-| `06-about.png` | **About**: version, holiday data, device, what is inside, minimum system, maker |
+| `06-about.png` | **About** (1.0.3): version, holiday data, device, what is inside, minimum system, maker |
 | `07-home-location.png` | **Home location** (setup): address search box, Use my location, the pin on the India map and what was found (state, language, calendar) |
 | `08-place-search.png` | **Place search**: suggestions while typing an address (here a route's To), Use my location, Use what I typed |
 | `09-screen-saver-settings.png` | **Settings › Screen saver**: Start now, the one-touch Saver button, Start by itself (off by default) and the wait time |
@@ -77,7 +77,7 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 | `23-ticker-settings.png` | **Settings › Gold, silver & currency ticker**: switch, preview strip, position, gold and silver units, currency chips with flags, speed and notices |
 | `24-ticker-top.png` | **Ticker at the top**: the strip under the top bar on Home |
 | `25-ticker-offline.png` | **Ticker offline**: last rates kept, red NO INTERNET · NOT LATEST note with the last update time |
-| `26-startup.png` | **Startup & display**: Window or Kiosk, start with the device, restart / close, font status chips |
+| `26-startup.png` | **Startup & display**: Window (the default) or Kiosk, start with the device, restart / close, font status chips |
 | `aazhni-logo-white.png` | Logo with tagline on white (`aazhni-mark-white.png`: house mark only) |
 
 `docs/screenshots/` also has the other screens at 1280×800: Reminders, To-do, Weather, Photos, Music, Clock, festival and birthday surprises, screen saver, Settings (features, updates, port), setup (states, time zones), Help, the 7-inch layout (1024×600) and the TV layout (1920×1080).
@@ -146,11 +146,18 @@ The other screenshots are in the **`screenshots`** folder beside the release in 
 - Offline mode: no network use at all.
 - Features on / off: 16 switches.
 - 26 Indian languages offered; labels translated for 19 of them.
-- **Startup & display** (Settings › Startup & display): open as a Window or full-screen Kiosk (kiosk by default; a command-line `-open` wins), start Aazhni when the device starts (Windows, macOS, Linux/Pi), Restart / Close buttons, and a green or red chip for each of the 11 Indian scripts.
+- **Startup & display** (Settings › Startup & display): open as a Window or full-screen Kiosk (window by default, kiosk only when selected there; a command-line `-open` wins), start Aazhni when the device starts (Windows, macOS, Linux/Pi), Restart / Close buttons, and a green or red chip for each of the 11 Indian scripts.
 - Slots for bundled Noto Sans fonts (not included yet; until added, the device’s own fonts are used) for Malayalam, Tamil, Devanagari, Kannada, Telugu, Gujarati, Bengali, Gurmukhi and Oriya (files go in `web/fonts/indic/`, see its README.txt); without them Aazhni uses the device fonts.
 - Port 8461 by default; asks for another if it is taken, and can be changed in Settings › Device & port.
 - One binary for Raspberry Pi, Jetson, Linux, Windows, macOS and Android (Termux), including Samsung Galaxy Tab tablets.
 - Data in one folder (`data/`): back it up by copying it.
+
+## Changes in 1.0.3
+
+- **Startup & display fix**: Aazhni now opens as a normal **Window** by default; Kiosk (full screen) only when you select it in Settings › Startup & display. Before 1.0.3 a fresh install opened in Kiosk on TV, Pi, Linux, Windows and macOS, with no easy way back except Alt+F4.
+- The saved setting now really applies on the Android tablet too: `start-android.sh` no longer forces `-open window`, so the choice made in Settings takes effect from the next start.
+- The Raspberry Pi kiosk launcher now also follows the saved choice (window when nothing is saved) instead of falling back to kiosk.
+- Window is the safe fallback for an unreadable or unknown saved mode, so the screen can no longer get stuck full screen by accident.
 
 ## Changes in 1.0.2
 
@@ -275,26 +282,26 @@ Each release has one folder per operating system, and one zip per folder for han
 
 | Folder (zip) | For | Binaries inside | Start with |
 |---|---|---|---|
-| `windows/` (`aazhni-1.0.2-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
-| `macos/` (`aazhni-1.0.2-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
-| `linux/` (`aazhni-1.0.2-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
-| `raspberry-pi/` (`aazhni-1.0.2-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
-| `android/` (`aazhni-1.0.2-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
+| `windows/` (`aazhni-1.0.3-windows.zip`) | Windows 10 / 11, 64-bit PCs and laptops | `aazhni-windows-amd64.exe` | `scripts\start-windows.bat` |
+| `macos/` (`aazhni-1.0.3-macos.zip`) | Macs | `aazhni-darwin-arm64` (Apple silicon M1…M4), `aazhni-darwin-amd64` (Intel) | `scripts/start-mac.command` (picks the right one) |
+| `linux/` (`aazhni-1.0.3-linux.zip`) | Ubuntu / Debian PCs, mini PCs, Jetson, other ARM Linux boards | `aazhni-linux-amd64` (Intel/AMD), `aazhni-linux-arm64` (ARM 64-bit), `aazhni-linux-armv7` (ARM 32-bit) | `scripts/start-linux.sh`; at boot: `scripts/pi-kiosk-setup.sh` |
+| `raspberry-pi/` (`aazhni-1.0.3-raspberry-pi.zip`) | Raspberry Pi 3 / 4 / 5 | `aazhni-linux-arm64` (64-bit Pi OS), `aazhni-linux-armv7` (32-bit Pi OS) | `sudo sh scripts/pi-kiosk-setup.sh`; card image: `scripts/make-pi-image.sh` |
+| `android/` (`aazhni-1.0.3-android.zip`) | Android phones, tablets (e.g. Galaxy Tab S7 FE), Android TV, in Termux | `aazhni-android-arm64` | `scripts/start-android.sh` ([tablet guide](INSTALL-TABLET.md)) |
 | `update-tools/` | Whoever runs an update server | none (`make-update.sh`, `manifest.sample.json`) | [UPDATE.md](UPDATE.md) |
 
 ```
 build/
 ├── screenshots/                   25 screenshots + logo on white, for sharing
-├── aazhni-1.0.2/                  full release, all OS folders
+├── aazhni-1.0.3/                  full release, all OS folders
 │   ├── windows/  macos/  linux/  raspberry-pi/  android/  update-tools/
 │   └── README.md  INSTALL.md  INSTALL-TABLET.md  UPDATE.md  docs/
-├── aazhni-1.0.2-windows.zip       = windows/       (only this goes to a Windows user)
-├── aazhni-1.0.2-macos.zip         = macos/
-├── aazhni-1.0.2-linux.zip         = linux/
-├── aazhni-1.0.2-raspberry-pi.zip  = raspberry-pi/
-├── aazhni-1.0.2-android.zip       = android/
-├── aazhni-1.0.2.zip               full release in one zip
-└── aazhni-src-1.0.2.zip           source code, for development
+├── aazhni-1.0.3-windows.zip       = windows/       (only this goes to a Windows user)
+├── aazhni-1.0.3-macos.zip         = macos/
+├── aazhni-1.0.3-linux.zip         = linux/
+├── aazhni-1.0.3-raspberry-pi.zip  = raspberry-pi/
+├── aazhni-1.0.3-android.zip       = android/
+├── aazhni-1.0.3.zip               full release in one zip
+└── aazhni-src-1.0.3.zip           source code, for development
 ```
 
 Each OS folder has a `README.txt` with the start steps. The start scripts live in `scripts/` and expect the binary one folder up, so keep the folder as it is. The Raspberry Pi binaries are the same files as the ARM ones in `linux/`; the Pi folder adds the kiosk and card-image scripts. Full steps for every device: [INSTALL.md](INSTALL.md).
@@ -382,7 +389,7 @@ Or on Ubuntu: `sudo snap install go --classic`.
 ### Work on Aazhni
 
 ```sh
-unzip aazhni-src-1.0.2.zip -d aazhni-src && cd aazhni-src
+unzip aazhni-src-1.0.3.zip -d aazhni-src && cd aazhni-src
 go test ./...                       # calendar, festival dates, port, update tests
 go run . -web web -open window      # UI served from disk: edit web/ and reload the browser
 sh scripts/build.sh                 # dist/aazhni-<version>/<os>/ folders + dist/aazhni-<version>-<os>.zip
@@ -390,7 +397,7 @@ sh scripts/build.sh                 # dist/aazhni-<version>/<os>/ folders + dist
 
 - `-web web` reads the screens from the `web/` folder, so HTML/JS changes show on reload. Without it the built-in copy is used.
 - Data for development goes in `./data` (delete it to see the setup wizard again).
-- Version number: `Version` in `main.go`; the build script takes `VERSION=1.0.2 sh scripts/build.sh`.
+- Version number: `Version` in `main.go`; the build script takes `VERSION=1.0.3 sh scripts/build.sh`.
 - Festival and holiday data: edit `tools/festival_data.py`, `tools/festival_rules.py` or `tools/holidays_2026.txt`, then run `python3 tools/build_catalog.py` and `go test ./internal/festival/`.
 - Making an update for devices: see [UPDATE.md](UPDATE.md) (`scripts/make-update.sh`; in a release it is in `update-tools/`).
 - Code name: the Go module is `jiggie`; the product and binaries are Aazhni.

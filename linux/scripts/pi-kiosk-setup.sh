@@ -1,6 +1,7 @@
 #!/bin/sh
 # Aazhni on Raspberry Pi OS (Bookworm, 32- or 64-bit) or Jetson (Ubuntu).
-# Installs the binary as a service and opens it full screen at boot.
+# Installs the binary as a service and opens the screen at boot (window by
+# default; Kiosk can be selected in Settings > Startup & display).
 # Works offline once installed. Run from the folder holding the binaries:
 #   sudo sh scripts/pi-kiosk-setup.sh
 set -e
@@ -68,10 +69,10 @@ URL_FILE=$DATA_DIR/aazhni.url
 i=0
 while [ ! -s "\$URL_FILE" ] && [ \$i -lt 60 ]; do sleep 1; i=\$((i+1)); done
 URL=\$(cat "\$URL_FILE" 2>/dev/null || echo http://localhost:8461)
-# Settings > Startup & display decides kiosk or window (kiosk if unreadable)
-FLAG=--kiosk
+# Settings > Startup & display decides kiosk or window (window if unreadable)
+FLAG=
 MODE=\$(wget -qO- "\$URL/api/startup" 2>/dev/null | grep -o '"mode":"[a-z]*"' | head -1)
-[ "\$MODE" = '"mode":"window"' ] && FLAG=
+[ "\$MODE" = '"mode":"kiosk"' ] && FLAG=--kiosk
 exec $BROWSER \$FLAG --noerrdialogs --disable-infobars --check-for-update-interval=31536000 --app="\$URL"
 KSH
 chmod +x "$APP_DIR/kiosk.sh"
@@ -82,5 +83,6 @@ echo "$KIOSK &" > "$HOME_DIR/.config/labwc/autostart"
 printf '@xset s off\n@xset -dpms\n@%s\n' "$KIOSK" > "$HOME_DIR/.config/lxsession/LXDE-pi/autostart"
 chown -R "$KIOSK_USER" "$HOME_DIR/.config"
 
-echo "Done. Reboot to start Aazhni full screen: sudo reboot"
+echo "Done. Reboot to start Aazhni: sudo reboot"
+echo "It opens as a window; for full screen pick Kiosk in Settings > Startup & display, then reboot."
 echo "Phones on the same Wi-Fi: http://$(hostname -I | cut -d' ' -f1):<port> (see $DATA_DIR/aazhni.url; default 8461)"

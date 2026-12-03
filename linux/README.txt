@@ -1,4 +1,4 @@
-Aazhni 1.0.2 · Linux PCs, mini PCs, Jetson
+Aazhni 1.0.3 · Linux PCs, mini PCs, Jetson
 
 Run: sh scripts/start-linux.sh  (picks amd64, arm64 or armv7). Kiosk at boot: sudo sh scripts/pi-kiosk-setup.sh
 
